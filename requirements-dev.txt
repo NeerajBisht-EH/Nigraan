@@ -1,0 +1,3 @@
+# only for tests/e2e_web.py, which drives the web app in a real browser
+playwright
+axe-playwright-python

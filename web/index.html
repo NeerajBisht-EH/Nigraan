@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF6EF">
+  <title>Nigraan · live threat intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23FBE0E7'/%3E%3Cpath d='M5 20q15-17 30 0q-15 17-30 0z' fill='%23FFFCF7' stroke='%233F63C2' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='5.5' fill='%233F63C2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#overview">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E77FA3"/><stop offset="1" stop-color="#3F63C2"/>
+        </linearGradient></defs>
+        <path d="M4 24q20-24 40 0q-20 24-40 0z" fill="#FFFCF7" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="24" cy="24" r="8.5" fill="url(#lg)"/>
+        <circle cx="21" cy="21" r="2.6" fill="#FFFCF7"/>
+      </svg>
+      <span><b>Nigraan</b><small>keeps watch</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#overview" data-view="overview">Overview</a>
+      <a href="#investigate" data-view="investigate">Investigate</a>
+      <a href="#feeds" data-view="feeds">Live feeds</a>
+      <a href="#sources" data-view="sources">Sources</a>
+    </nav>
+    <a class="live" id="live" href="#sources"><i></i><span id="live-text">Connecting…</span></a>
+  </header>
+
+  <main>
+    <section class="view" id="view-overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Live threat intelligence</p>
+          <h1>Is it dangerous? <em>Ask the watcher.</em></h1>
+          <p class="lead">Paste an IP address, link, domain, file hash or CVE number. Nigraan checks it against live threat lists, and never opens the link itself.</p>
+          <form class="ask" data-ask>
+            <input name="ioc" autocomplete="off" spellcheck="false" placeholder="Paste something suspicious…" aria-label="Indicator to investigate">
+            <button type="submit">Investigate</button>
+          </form>
+          <div class="examples" data-examples></div>
+        </div>
+        <div class="radar" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <g class="rings"><circle cx="160" cy="160" r="150"/><circle cx="160" cy="160" r="110"/><circle cx="160" cy="160" r="70"/><path d="M10 160H310M160 10V310"/></g>
+            <g class="sweep"><path d="M160 160L160 10A150 150 0 0 1 290 85Z"/></g>
+            <g class="blips"><circle cx="228" cy="96" r="6"/><circle cx="92" cy="214" r="4.5"/><circle cx="212" cy="232" r="3.5"/><circle cx="104" cy="92" r="3.5"/></g>
+            <path class="eye" d="M108 160q52-58 104 0q-52 58-104 0z"/>
+            <circle class="iris" cx="160" cy="160" r="21"/><circle class="glint" cx="152" cy="152" r="6"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="columns">
+        <article class="card">
+          <header class="card-head">
+            <div><h2>Latest from the lists</h2><p>New arrivals first, at most two from each list.</p></div>
+            <a class="text-link" href="#feeds">All feeds →</a>
+          </header>
+          <ul class="newest" id="newest"><li class="placeholder">Loading the live lists…</li></ul>
+        </article>
+        <div class="stack">
+          <article class="card">
+            <header class="card-head"><div><h2>On watch</h2><p>What the lists contain right now</p></div></header>
+            <div class="donut-wrap">
+              <svg id="donut" viewBox="0 0 160 160" role="img" aria-label="Indicators by type"></svg>
+              <ul class="legend" id="legend"></ul>
+            </div>
+          </article>
+          <article class="card">
+            <header class="card-head"><div><h2>Names being faked</h2><p>Brands seen inside listed phishing addresses</p></div></header>
+            <ol class="brands" id="brands"></ol>
+          </article>
+        </div>
+      </div>
+
+      <article class="card">
+        <header class="card-head"><div><h2>Flaws under attack</h2><p>Latest additions to CISA's Known Exploited Vulnerabilities list. Patch these first.</p></div></header>
+        <div class="flaws" id="flaws"></div>
+      </article>
+    </section>
+
+    <section class="view" id="view-investigate" hidden>
+      <div class="page-head">
+        <h1>Investigate</h1>
+        <p>One indicator, every source, a clear answer.</p>
+      </div>
+      <form class="ask wide" data-ask>
+        <input name="ioc" autocomplete="off" spellcheck="false" placeholder="IP, link, domain, MD5 / SHA-1 / SHA-256, or CVE" aria-label="Indicator to investigate">
+        <button type="submit">Investigate</button>
+      </form>
+      <div class="examples" data-examples></div>
+      <div class="investigate">
+        <div id="result" aria-live="polite">
+          <div class="empty">
+            <h2>Nothing under the glass yet</h2>
+            <p>Try one of the examples above. Defanged input such as <code>hxxp://example[.]com</code> works too.</p>
+          </div>
+        </div>
+        <aside class="card history">
+          <header class="card-head"><div><h2>Recent checks</h2><p>Saved on this computer</p></div></header>
+          <ul id="history"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-feeds" hidden>
+      <div class="page-head">
+        <h1>Live feeds</h1>
+        <p id="feed-count">Every listed indicator, new arrivals first.</p>
+      </div>
+      <div class="toolbar">
+        <div class="segmented" id="kind" role="group" aria-label="Type">
+          <button type="button" data-kind="" class="on">All</button>
+          <button type="button" data-kind="ip">IPs</button>
+          <button type="button" data-kind="domain">Domains</button>
+          <button type="button" data-kind="url">Links</button>
+          <button type="button" data-kind="hash">Files</button>
+          <button type="button" data-kind="cve">CVEs</button>
+        </div>
+        <select id="source" aria-label="Source"><option value="">All sources</option></select>
+        <input type="search" id="search" placeholder="Search, e.g. paypal" aria-label="Search the feeds">
+        <div class="exports">
+          <span>Export</span>
+          <a href="/api/export?format=txt&amp;kind=ip" download>IP blocklist</a>
+          <a href="/api/export?format=txt&amp;kind=domain" download>Domain blocklist</a>
+          <a href="/api/export?format=csv" download>CSV</a>
+        </div>
+      </div>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>Source</th><th>Indicator</th><th>What it means</th><th>Listed</th><th><span class="sr">Action</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="table-foot"><button type="button" class="ghost" id="more" hidden>Show more</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-sources" hidden>
+      <div class="page-head">
+        <h1>Sources</h1>
+        <p>Where every answer comes from, and whether it is working.</p>
+      </div>
+      <h2 class="section-title">Live lists</h2>
+      <div class="source-grid" id="feed-cards"></div>
+      <h2 class="section-title">Lookups</h2>
+      <div class="source-grid" id="service-cards"></div>
+      <article class="card privacy">
+        <header class="card-head"><div><h2>What leaves your computer</h2></div></header>
+        <ul>
+          <li><b>The lists come to you.</b> Matching against them happens on your own machine.</li>
+          <li><b>Lookups send the indicator.</b> IPs go to Shodan InternetDB, file hashes to CIRCL, domain names to DNS and the public registry (RDAP). VirusTotal, AbuseIPDB and MISP are used only if you add their keys.</li>
+          <li><b>Private addresses stay home.</b> Things like 192.168.x.x or .local names are never sent anywhere.</li>
+          <li><b>Suspicious links are never opened.</b> Nigraan looks them up; it does not visit them.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span><b>Nigraan</b>, the one who keeps watch.</span>
+    <span>Data belongs to the providers listed under <a href="#sources">Sources</a>. "Not listed" never means "safe".</span>
+  </footer>
+
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

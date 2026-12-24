@@ -1,0 +1,7 @@
+# Put one indicator per line, then run:  python nigraan.py scan iocs/sample.txt
+# IPs, domains, links, file hashes and CVE numbers all work. Defanged is fine.
+44d88612fea8a8f36de82e1278abb02f   # EICAR antivirus test file (harmless, detected on purpose)
+CVE-2021-44228                      # Log4Shell
+8.8.8.8                             # Google DNS
+github.com
+192.168.1.1                         # private address: never sent anywhere
